@@ -1,4 +1,11 @@
-// Add or remove image paths here. Filenames must match the images folder exactly.
+// THE SATYA MUSIC — AUTOMATIC + MANUAL PHOTO CAROUSELS
+
+const coursePhotos = [
+  "images/course-01.jpg",
+  "images/course-02.jpg",
+  "images/course-03.jpg"
+];
+
 const galleryPhotos = [
   "images/tsm001.png",
   "images/tsm002.png",
@@ -6,109 +13,144 @@ const galleryPhotos = [
   "images/tsm004.png"
 ];
 
-(() => {
-  const track = document.getElementById("gallery-track");
-  const viewport = document.getElementById("gallery-window");
-  const toggle = document.getElementById("gallery-toggle");
+function createCarouselItems(photos, className, altText, duplicate = false) {
+  return photos.map((photo) => {
+    const item = document.createElement("div");
+    item.className = `carousel-item ${className}`;
 
-  if (!track || !viewport || !toggle) return;
+    const image = document.createElement("img");
+    image.src = photo;
+    image.alt = duplicate ? "" : altText;
+    image.loading = "eager";
+    image.decoding = "async";
+    image.draggable = false;
+    item.appendChild(image);
 
-  let paused = false;
+    if (duplicate) item.setAttribute("aria-hidden", "true");
+    return item;
+  });
+}
+
+function initialiseCarousel(trackId, photos, className, altText, speed) {
+  const track = document.getElementById(trackId);
+  if (!track || !photos.length) return null;
+
+  track.replaceChildren();
+  const originals = createCarouselItems(photos, className, altText);
+  const duplicates = createCarouselItems(photos, className, altText, true);
+  [...originals, ...duplicates].forEach(item => track.appendChild(item));
+
+  const carousel = track.parentElement;
+  const previousButton = carousel.querySelector(".carousel-prev");
+  const nextButton = carousel.querySelector(".carousel-next");
+  let position = 0;
   let animationFrame = null;
-  let lastTime = 0;
-  let resumeTimer = null;
-  const speed = 24; // pixels per second
+  let isPaused = false;
+  let previousTime = 0;
+  let loopWidth = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartPosition = 0;
 
-  // Build the gallery without an empty placeholder.
-  galleryPhotos.forEach((src, index) => {
-    const img = document.createElement("img");
-    img.className = "gallery-image";
-    img.src = src;
-    img.alt = `The Satya Music class photo ${index + 1}`;
-    img.loading = index < 2 ? "eager" : "lazy";
-    img.decoding = "async";
-    img.addEventListener("error", () => img.remove());
-    track.appendChild(img);
-  });
-
-  // If there are no photos, keep the gallery empty and hide its controls.
-  if (!galleryPhotos.length) {
-    toggle.hidden = true;
-    return;
-  }
-
-  // Duplicate the photos once to create a seamless loop.
-  galleryPhotos.forEach((src, index) => {
-    const img = document.createElement("img");
-    img.className = "gallery-image";
-    img.src = src;
-    img.alt = "";
-    img.setAttribute("aria-hidden", "true");
-    img.loading = "lazy";
-    img.decoding = "async";
-    img.addEventListener("error", () => img.remove());
-    track.appendChild(img);
-  });
-
-  function updateToggle() {
-    toggle.textContent = paused ? "▶" : "Ⅱ";
-    toggle.setAttribute("aria-label", paused ? "Play photo carousel" : "Pause photo carousel");
-    toggle.setAttribute("aria-pressed", String(paused));
-  }
-
-  function stopAnimation() {
-    if (animationFrame !== null) {
-      cancelAnimationFrame(animationFrame);
-      animationFrame = null;
+  function render() {
+    if (loopWidth > 0) {
+      position = ((position % loopWidth) + loopWidth) % loopWidth;
+      track.style.transform = `translate3d(${-position}px, 0, 0)`;
     }
-    lastTime = 0;
+  }
+
+  function calculateWidth() {
+    const items = Array.from(track.children).slice(0, photos.length);
+    const styles = window.getComputedStyle(track);
+    const gap = parseFloat(styles.columnGap || styles.gap) || 0;
+    loopWidth = items.reduce((total, item) => total + item.getBoundingClientRect().width, 0)
+      + gap * photos.length;
+    render();
   }
 
   function animate(timestamp) {
-    if (paused) return;
-    if (lastTime) {
-      const elapsed = Math.min((timestamp - lastTime) / 1000, 0.05);
-      viewport.scrollLeft += speed * elapsed;
-      const loopPoint = track.scrollWidth / 2;
-      if (loopPoint > 0 && viewport.scrollLeft >= loopPoint) {
-        viewport.scrollLeft -= loopPoint;
-      }
+    if (!previousTime) previousTime = timestamp;
+    const deltaSeconds = Math.min((timestamp - previousTime) / 1000, 0.05);
+    previousTime = timestamp;
+
+    if (!isPaused && !isDragging && loopWidth > 0 && !prefersReducedMotion.matches) {
+      position += speed * deltaSeconds;
+      render();
     }
-    lastTime = timestamp;
-    animationFrame = requestAnimationFrame(animate);
+    animationFrame = window.requestAnimationFrame(animate);
   }
 
-  function startAnimation() {
-    stopAnimation();
-    if (!paused) animationFrame = requestAnimationFrame(animate);
+  function move(direction) {
+    const firstItem = track.children[0];
+    if (!firstItem) return;
+    const gap = parseFloat(window.getComputedStyle(track).columnGap) || 0;
+    position += direction * (firstItem.getBoundingClientRect().width + gap);
+    render();
+    isPaused = true;
+    window.clearTimeout(move.resumeTimer);
+    move.resumeTimer = window.setTimeout(() => { isPaused = false; }, 1800);
   }
 
-  function pauseForManualUse() {
-    if (paused) return;
-    stopAnimation();
-    clearTimeout(resumeTimer);
-    resumeTimer = setTimeout(startAnimation, 500);
-  }
+  previousButton?.addEventListener("click", () => move(-1));
+  nextButton?.addEventListener("click", () => move(1));
 
-  toggle.addEventListener("click", () => {
-    paused = !paused;
-    clearTimeout(resumeTimer);
-    updateToggle();
-    if (paused) stopAnimation();
-    else startAnimation();
+  // Mouse and touch dragging provide direct manual scrolling.
+  carousel.addEventListener("pointerdown", event => {
+    if (event.target.closest("button")) return;
+    isDragging = true;
+    dragStartX = event.clientX;
+    dragStartPosition = position;
+    carousel.setPointerCapture?.(event.pointerId);
+  });
+  carousel.addEventListener("pointermove", event => {
+    if (!isDragging) return;
+    position = dragStartPosition - (event.clientX - dragStartX);
+    render();
+  });
+  const stopDragging = () => { isDragging = false; };
+  carousel.addEventListener("pointerup", stopDragging);
+  carousel.addEventListener("pointercancel", stopDragging);
+
+  const imagePromises = originals.map(item => {
+    const img = item.querySelector("img");
+    if (img.complete) return Promise.resolve();
+    return new Promise(resolve => {
+      img.addEventListener("load", resolve, { once: true });
+      img.addEventListener("error", resolve, { once: true });
+    });
   });
 
-  // Pause briefly while visitors swipe, drag, or use the gallery.
-  viewport.addEventListener("pointerdown", pauseForManualUse, { passive: true });
-  viewport.addEventListener("touchstart", pauseForManualUse, { passive: true });
-  viewport.addEventListener("wheel", pauseForManualUse, { passive: true });
-  viewport.addEventListener("keydown", pauseForManualUse);
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) stopAnimation();
-    else if (!paused) startAnimation();
+  Promise.all(imagePromises).then(() => {
+    calculateWidth();
+    if (animationFrame === null) animationFrame = window.requestAnimationFrame(animate);
   });
+  window.addEventListener("resize", calculateWidth, { passive: true });
+  carousel.addEventListener("mouseenter", () => { isPaused = true; });
+  carousel.addEventListener("mouseleave", () => { if (!isDragging) isPaused = false; });
+  carousel.addEventListener("touchstart", () => { isPaused = true; }, { passive: true });
+  carousel.addEventListener("touchend", () => { isPaused = false; }, { passive: true });
+  carousel.addEventListener("touchcancel", () => { isPaused = false; }, { passive: true });
 
-  updateToggle();
-  startAnimation();
-})();
+  return {
+    toggle() { isPaused = !isPaused; return isPaused; }
+  };
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  initialiseCarousel("coursesTrack", coursePhotos, "course-item", "Music course", 34);
+
+  const gallery = initialiseCarousel(
+    "galleryTrack", galleryPhotos, "gallery-item", "The Satya Music gallery", 40
+  );
+
+  const toggleButton = document.getElementById("galleryToggle");
+  if (toggleButton && gallery) {
+    toggleButton.addEventListener("click", () => {
+      const paused = gallery.toggle();
+      toggleButton.innerHTML = paused
+        ? '<i class="fa-solid fa-play"></i>'
+        : '<i class="fa-solid fa-pause"></i>';
+      toggleButton.setAttribute("aria-label", paused ? "Play gallery" : "Pause gallery");
+    });
+  }
+});
