@@ -1,12 +1,12 @@
-# The Satya Music website
+# The Satya Music — V3
 
-Upload `index.html`, `style.css`, `script.js`, `gallery.js`, and the `images` folder to the root of your existing GitHub repository. Keep GitHub Pages set to `main` and `/(root)`.
+Upload and replace `index.html`, `style.css`, `script.js`, and `gallery.js` in the root of your existing GitHub repository. Keep GitHub Pages set to branch `main`, folder `/(root)`. Do not upload the ZIP as one file.
 
-## Updating the photo carousel from Android
-1. Upload photos into `images/`.
-2. Edit `gallery.js` and list the filenames, e.g. `const galleryPhotos = ["images/class-1.jpg", "images/class-2.jpg"];`
-3. Commit changes. GitHub Pages will redeploy automatically.
+## Add carousel photos using Android
+1. Upload your photographs into the `images` folder.
+2. Edit `gallery.js` and list the paths, e.g. `const galleryPhotos = ["images/class-1.jpg", "images/class-2.jpg"];`
+3. Commit changes. GitHub Pages redeploys automatically.
 
-Font: Inter. WhatsApp: +91 74711 42787. Instagram: @the.satya.music.
+All contact buttons are configured: Google Maps, WhatsApp (+91 74711 42787), Instagram (@the.satya.music).
 
-The “Rajnandgaon's first music academy” wording is included as requested. Please verify this factual claim before publishing it publicly.
+The requested “Rajnandgaon's first music academy” statement is included. Please verify this factual claim before public use.
