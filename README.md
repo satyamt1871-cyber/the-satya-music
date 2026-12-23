@@ -10,3 +10,6 @@ Upload and replace `index.html`, `style.css`, `script.js`, and `gallery.js` in t
 All contact buttons are configured: Google Maps, WhatsApp (+91 74711 42787), Instagram (@the.satya.music).
 
 The requested “Rajnandgaon's first music academy” statement is included. Please verify this factual claim before public use.
+
+
+Latest finishing touches: the header/hero CTA now calls the academy, all three class cards use the same maroon gradient, the first-month total has been removed, and the contact section has a direct call button.
