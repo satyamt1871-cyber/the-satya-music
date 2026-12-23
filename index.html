@@ -1,75 +1,124 @@
 <!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fff"><meta name="description" content="Piano, keyboard and guitar classes at The Satya Music, Rajnandgaon.">
-<title>The Satya Music — Rajnandgaon</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css"></head><body>
-<header class="header"><a class="brand" href="#top">the सत्य music</a><nav><a href="#classes">Classes</a><a href="#location">Location</a><a class="nav-link" href="tel:+917471142787">Call now ↗</a></nav></header>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff">
+  <meta name="description" content="Piano, keyboard and guitar classes at The Satya Music, Rajnandgaon.">
+  <title>The Satya Music — Rajnandgaon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="header">
+  <a class="brand" href="#top">the सत्य music</a>
+  <nav>
+    <a href="#classes">Classes</a>
+    <a href="#location">Location</a>
+    <a class="nav-link" href="tel:+917471142787">Call now ↗</a>
+  </nav>
+</header>
+
 <main id="top">
-<section class="hero wrap"><h1>Learn your<br><em>favorite instrument.</em></h1><h2>Piano, Keyboard and Guitar Classes</h2><p>Structured music education for all ages in Rajnandgaon, Chhattisgarh.</p><a class="call-cta" href="tel:+917471142787">Call now ↗</a></section>
-<section class="approach"><div class="wrap"><h2>Rajnandgaon's first music academy focused on preparing students for <em>internationally recognised music certifications.</em></h2></div></section>
-<section class="gallery"><div class="wrap gallery-head"><h2>Music, in the making.</h2><button id="gallery-toggle" type="button" aria-label="Pause photo carousel">Ⅱ</button></div><div class="gallery-window">
-  <div class="gallery-track" id="gallery-track"></div>
-</div></section>
-<section class="classes wrap" id="classes">
-<h2>Classes<br><em>and fees.</em></h2>
-<div class="plans">
-  <article class="plan">
-    <div class="plan-number">3 days a week batch</div>
-    <h3>Wednesday · Friday · Sunday</h3>
-    <!--<p class="plan-frequency">3 days a week</p>-->
-    <div class="plan-price">₹1,500 <span>/ month</span></div>
-    <div class="plan-schedule">
-      <!--<div class="schedule-heading">CHOOSE YOUR CLASS TIME</div>-->
-      <div class="time-row">05:00 – 06:00 PM</div>
-      <div class="time-row">06:00 – 07:00 PM</div>
-      <div class="time-row">07:30 – 08:30 PM</div>
+  <section class="hero wrap">
+    <h1>Learn your<br><em>favorite instrument.</em></h1>
+    <h2>Piano, Keyboard and Guitar Classes</h2>
+    <p>Structured music education for all ages in Rajnandgaon, Chhattisgarh.</p>
+    <a class="call-cta" href="tel:+917471142787">Call now ↗</a>
+  </section>
+
+  <section class="approach">
+    <div class="wrap">
+      <h2>Rajnandgaon's first music academy focused on preparing students for <em>internationally recognised music certifications.</em></h2>
     </div>
-  </article>
-  <article class="plan">
-    <div class="plan-number">3 days a week batch</div>
-    <h3>Tuesday · Thursday · Saturday</h3>
-    <!--<p class="plan-frequency">3 days a week</p>-->
-    <div class="plan-price">₹1,500 <span>/ month</span></div>
-    <div class="plan-schedule">
-      <!--<div class="schedule-heading">CHOOSE YOUR CLASS TIME</div>-->
-      <div class="time-row">05:00 – 06:00 PM</div>
-      <div class="time-row">06:00 – 07:00 PM</div>
-      <div class="time-row">07:30 – 08:30 PM</div>
+  </section>
+
+  <section class="gallery" aria-label="Music class photo gallery">
+    <div class="wrap gallery-head">
+      <h2>Music, in the making.</h2>
+      <button id="gallery-toggle" type="button" aria-label="Pause photo carousel" aria-pressed="false">Ⅱ</button>
     </div>
-  </article>
-  <article class="plan sunday">
-    <div class="plan-number">1 day a week batch</div>
-    <h3>Sunday only</h3>
-    <!--<p class="plan-frequency">1 day a week</p>-->
-    <div class="plan-price">₹1,500 <span>/ month</span></div>
-    <div class="plan-schedule">
-      <div class="schedule-heading">(Focus Group · Small batches)</div>
-      <div class="time-row">09:00 – 10:00 AM</div>
-      <div class="time-row">10:00 – 11:00 AM</div>
-      <div class="time-row">11:00 AM – 12:00 PM</div>
+    <div class="gallery-window" id="gallery-window">
+      <div class="gallery-track" id="gallery-track"></div>
     </div>
-  </article>
-</div>
-<div class="admission">
-  <div class="admission-main">
-    <small>ONE-TIME</small>
-    <strong>₹500 admission fee</strong>
-    <span>Applicable in the first month.</span>
+  </section>
+
+  <section class="classes wrap" id="classes">
+    <h2>Classes<br><em>and fees.</em></h2>
+    <div class="plans">
+      <article class="plan">
+        <div class="plan-number">3 days a week batch</div>
+        <h3>Wednesday · Friday · Sunday</h3>
+        <div class="plan-price">₹1,500 <span>/ month</span></div>
+        <div class="plan-schedule">
+          <div class="time-row">05:00 – 06:00 PM</div>
+          <div class="time-row">06:00 – 07:00 PM</div>
+          <div class="time-row">07:30 – 08:30 PM</div>
+        </div>
+      </article>
+      <article class="plan">
+        <div class="plan-number">3 days a week batch</div>
+        <h3>Tuesday · Thursday · Saturday</h3>
+        <div class="plan-price">₹1,500 <span>/ month</span></div>
+        <div class="plan-schedule">
+          <div class="time-row">05:00 – 06:00 PM</div>
+          <div class="time-row">06:00 – 07:00 PM</div>
+          <div class="time-row">07:30 – 08:30 PM</div>
+        </div>
+      </article>
+      <article class="plan sunday">
+        <div class="plan-number">1 day a week batch</div>
+        <h3>Sunday only</h3>
+        <div class="plan-price">₹1,500 <span>/ month</span></div>
+        <div class="plan-schedule">
+          <div class="schedule-heading">(Focus Group · Small batches)</div>
+          <div class="time-row">09:00 – 10:00 AM</div>
+          <div class="time-row">10:00 – 11:00 AM</div>
+          <div class="time-row">11:00 AM – 12:00 PM</div>
+        </div>
+      </article>
+    </div>
+    <div class="admission">
+      <div class="admission-main">
+        <small>ONE-TIME</small>
+        <strong>₹500 admission fee</strong>
+        <span>Applicable in the first month.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="location">
+    <div class="wrap">
+      <h2>Call now and book your<br><em>first demo class today.</em><br><a class="call-cta" href="tel:+917471142787">Call now ↗</a></h2>
+      <div class="contact-grid">
+        <div class="address">
+          <h3>The Satya Music</h3>
+          <p>Shop No. 103, Sun City,<br>Suncity Junction, Rajnandgaon,<br>Chhattisgarh 491441, India.</p>
+        </div>
+        <div class="map">
+          <iframe title="The Satya Music on Google Maps" src="https://www.google.com/maps?q=The%20Satya%20Music%20Rajnandgaon%20Sun%20City&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="brand" href="#top">the सत्य music</a>
+    <span>RAJNANDGAON · CHHATTISGARH</span>
+    <span>© <span id="year"></span> THE SATYA MUSIC</span>
   </div>
-</div>
-</section>
-<section class="contact" id="location"><div class="wrap"><h2>Call now and book your<br><em>first demo class today.</em><br><a class="call-cta" href="tel:+917471142787">Call now ↗</a></h2><div class="contact-grid"><div class="address"><h3>The Satya Music</h3><p>Shop No. 103, Sun City,<br>Suncity Junction, Rajnandgaon,<br>Chhattisgarh 491441, India.</p></div><div class="map"><iframe title="The Satya Music on Google Maps" src="https://www.google.com/maps?q=The%20Satya%20Music%20Rajnandgaon%20Sun%20City&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div></div>
-</div></section>
-</main><footer><div class="wrap footer-inner"><a class="brand" href="#top">the सत्य music</a><span>RAJNANDGAON · CHHATTISGARH</span><span>© <span id="year"></span> THE SATYA MUSIC</span></div></footer>
+</footer>
+
 <nav class="bottom-bar" aria-label="Quick contact">
   <a href="tel:+917471142787" aria-label="Call The Satya Music">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.8 8.2 3l2 4.6-2 1.7a15 15 0 0 0 6.5 6.5l1.7-2 4.6 2-.8 3.2c-.2.8-1 1.3-1.8 1.2C10.8 19.2 4.8 13.2 3.8 5.6 3.7 4.8 4.2 4 5 3.8Z"/></svg>
     <span>Call</span>
   </a>
-  <a href="https://www.google.com/maps/search/?api=1&query=The+Satya+Music+Rajnandgaon+Sun+City" target="_blank" rel="noopener" aria-label="Find our location">
+  <a href="https://www.google.com/maps/search/?api=1&amp;query=The+Satya+Music+Rajnandgaon+Sun+City" target="_blank" rel="noopener" aria-label="Find our location">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 11-8 11S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
     <span>Location</span>
   </a>
@@ -82,4 +131,8 @@
     <span>Instagram</span>
   </a>
 </nav>
-<script src="./gallery.js"></script><script src="./script.js"></script></body></html>
+
+<script src="./gallery.js"></script>
+<script src="./script.js"></script>
+</body>
+</html>
