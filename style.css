@@ -108,3 +108,7 @@ footer{border-top:1px solid #eee}
   .call-cta{transition:none}
   .bottom-bar a{transition:none}
 }
+
+.contact h2 .call-cta {
+    letter-spacing: normal;
+}
