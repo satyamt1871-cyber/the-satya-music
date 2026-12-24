@@ -252,7 +252,7 @@ button { font: inherit; }
   font-size: 15px;
   font-weight: 500;
 }
-.focus-label { color: rgba(255,255,255,.85); font-size: 13px; font-weight: 700; margin: -2px 0 15px; }
+.focus-label { color: #D4AF37; font-size: 13px; font-weight: 700; margin: -2px 0 15px; }
 .admission-box {
   margin-top: 16px;
   padding: 22px 26px;
