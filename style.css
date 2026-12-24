@@ -103,6 +103,7 @@ button { font: inherit; }
   font-weight: 650;
   margin-bottom: 10px;
 }
+.sub-titl { color: rgba(0,0,0,.76); font-size: 15px; font-weight: 700; margin-bottom: 25px; }
 
 /* CAROUSELS */
 .courses-section { padding: 54px 0 68px; background: var(--soft-white); }
